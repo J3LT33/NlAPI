@@ -1,0 +1,8 @@
+name: NlAPI
+version: '${version}'
+
+main: me.j3lt3.nlAPI.NlAPI
+api-version: '26.2'
+load: POSTWORLD
+
+authors: [ __J3LT3_ ]
