@@ -10,7 +10,7 @@ public class MessageUtil {
 
     private static String prefix = "&8[&6NLAPI&8] &r";
 
-    public void setPrefix(String prefix) {
+    public static void setPrefix(String prefix) {
         MessageUtil.prefix = prefix;
     }
 
