@@ -8,8 +8,22 @@ import java.util.Map;
 
 public class MessageUtil {
 
+    private static String prefix = "&8[&6NLAPI&8] &r";
+
+    public void setPrefix(String prefix) {
+        MessageUtil.prefix = prefix;
+    }
+
     public static String color(String message) {
         return ChatColor.translateAlternateColorCodes('&', message);
+    }
+
+    public static void sendPrefix(CommandSender s) {
+        s.sendMessage(color(prefix));
+    }
+
+    public static void sendPrefix(Player p) {
+        p.sendMessage(color(prefix));
     }
 
     public static void send(CommandSender sender, String message) {
