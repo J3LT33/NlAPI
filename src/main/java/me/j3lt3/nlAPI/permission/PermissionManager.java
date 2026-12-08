@@ -1,5 +1,9 @@
 package me.j3lt3.nlAPI.permission;
 
+import org.bukkit.Bukkit;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,7 +17,7 @@ public class PermissionManager {
         if (instance != null) return;
 
         instance = new PermissionManager();
-        instance.prefix = prefix + ".";
+        instance.prefix = prefix.endsWith(".") ? prefix : prefix + ".";
     }
 
     public static PermissionManager getInstance() {
@@ -21,19 +25,35 @@ public class PermissionManager {
     }
 
     /**
-     * De permissionnaam wordt opgebouwd als {@code {prefix}.{name}}.
+     * De permission wordt opgebouwd als {@code {prefix}.{name}}.
      */
     public Permission register(String name) {
-        name = prefix + name;
-        if (permissions.containsKey(name)) return permissions.get(name);
+        return register(name, PermissionDefault.TRUE);
+    }
 
-        Permission permission = new Permission(name);
-        permissions.put(name, permission);
+    public Permission register(String name, PermissionDefault permissionDefault) {
+        String fullName = instance.prefix + name;
+
+        if (permissions.containsKey(fullName)) {
+            return permissions.get(fullName);
+        }
+
+        Permission permission = Bukkit.getPluginManager().getPermission(fullName);
+
+        if (permission == null) {
+            permission = new Permission(fullName, permissionDefault);
+            Bukkit.getPluginManager().addPermission(permission);
+        }
+
+        permissions.put(fullName, permission);
         return permission;
     }
 
     public Permission get(String name) {
-        if (!name.startsWith(instance.prefix)) name = instance.prefix + name;
-        return permissions.get(name);
+        String fullName = name.startsWith(instance.prefix)
+                ? name
+                : instance.prefix + name;
+
+        return permissions.get(fullName);
     }
 }
