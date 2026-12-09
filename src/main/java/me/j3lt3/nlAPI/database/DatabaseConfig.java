@@ -1,6 +1,6 @@
 package me.j3lt3.nlAPI.database;
 
-import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.ConfigurationSection;
 
 public class DatabaseConfig {
 
@@ -11,18 +11,18 @@ public class DatabaseConfig {
     private String username;
     private String password;
 
-    public DatabaseConfig(FileConfiguration config) {
+    public DatabaseConfig(ConfigurationSection section) {
         try {
-            this.type = DatabaseType.valueOf(config.getString("type", "H2").toUpperCase());
+            this.type = DatabaseType.valueOf(section.getString("type", "H2").toUpperCase());
         } catch (IllegalArgumentException e) {
             this.type = DatabaseType.H2;
         }
 
-        this.host = config.getString("host", "localhost");
-        this.port = config.getInt("port", 3306);
-        this.database = config.getString("database", "database");
-        this.username = config.getString("username", "root");
-        this.password = config.getString("password", "");
+        this.host = section.getString("host", "localhost");
+        this.port = section.getInt("port", 3306);
+        this.database = section.getString("database", "database");
+        this.username = section.getString("username", "root");
+        this.password = section.getString("password", "");
     }
 
     public DatabaseConfig(DatabaseType type, String host, int port, String database, String username, String password) {
