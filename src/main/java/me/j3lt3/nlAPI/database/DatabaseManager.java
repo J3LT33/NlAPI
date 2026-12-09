@@ -36,6 +36,7 @@ public class DatabaseManager {
                         config.getPassword());
 
             } else if (config.getType() == DatabaseType.H2) {
+                Class.forName("org.h2.Driver");
                 File folder = new File(
                         NlAPI.getPlugin().getDataFolder(),
                         "database"
@@ -60,6 +61,8 @@ public class DatabaseManager {
             }
         } catch (SQLException e) {
             throw new RuntimeException("Database connection failed", e);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 
