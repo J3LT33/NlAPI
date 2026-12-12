@@ -87,4 +87,8 @@ public class DatabaseManager {
             throw new RuntimeException("Failed to disconnect from database", e);
         }
     }
+
+    public DatabaseConfig getConfig() {
+        return config;
+    }
 }
