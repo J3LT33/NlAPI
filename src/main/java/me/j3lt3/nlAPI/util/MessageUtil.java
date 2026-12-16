@@ -9,9 +9,13 @@ import java.util.Map;
 public class MessageUtil {
 
     private static String prefix = "&8[&6NLAPI&8] &r";
+    private static String noPermission = "&cJe hebt permissions tot dit command.";
 
     public static void setPrefix(String prefix) {
         MessageUtil.prefix = prefix;
+    }
+    public static void setNoPermission(String noPermission) {
+        MessageUtil.noPermission = noPermission;
     }
 
     public static String color(String message) {
@@ -20,6 +24,10 @@ public class MessageUtil {
 
     public static void sendPrefix(CommandSender s) {
         s.sendMessage(color(prefix));
+    }
+
+    public static void noPermissions(CommandSender s) {
+        s.sendMessage(color(noPermission));
     }
 
     public static void sendPrefix(Player p) {
