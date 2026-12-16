@@ -9,7 +9,7 @@ import java.util.Map;
 public class MessageUtil {
 
     private static String prefix = "&8[&6NLAPI&8] &r";
-    private static String noPermission = "&cJe hebt permissions tot dit command.";
+    private static String noPermission = "&cJe hebt geen permissions tot dit command.";
 
     public static void setPrefix(String prefix) {
         MessageUtil.prefix = prefix;
