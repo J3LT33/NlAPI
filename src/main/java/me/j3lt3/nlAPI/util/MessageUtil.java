@@ -18,6 +18,10 @@ public class MessageUtil {
         MessageUtil.noPermission = noPermission;
     }
 
+    public static String getPrefix() {
+        return prefix;
+    }
+
     public static String color(String message) {
         return ChatColor.translateAlternateColorCodes('&', message);
     }
@@ -35,10 +39,12 @@ public class MessageUtil {
     }
 
     public static void send(CommandSender sender, String message) {
+        message = message.replace("{prefix}", prefix);
         sender.sendMessage(color(message));
     }
 
     public static void send(Player player, String message) {
+        message = message.replace("{prefix}", prefix);
         player.sendMessage(color(message));
     }
 
@@ -46,6 +52,6 @@ public class MessageUtil {
         for (Map.Entry<String, String> entry : placeholders.entrySet()) {
             message = message.replace(entry.getKey(), entry.getValue());
         }
-        sender.sendMessage(color(message));
+        send(sender, message);
     }
 }
